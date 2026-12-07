@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Landom — Movie Word Quest</title>
+<style>
+:root{--red:#e11d2e;--red2:#ff4050;--gold:#ffd166;--ink:#08090d;--panel:#15171e;--muted:#a7a9b3;--white:#f7f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4b1018 0,#171018 38%,#07080c 78%);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:disabled{opacity:.35;cursor:not-allowed}
+.wrap{max-width:1080px;margin:auto;padding:22px 18px 40px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.logo{font-weight:1000;letter-spacing:2px;font-size:clamp(20px,4vw,30px)}.logo span{color:var(--red2)}.tag{color:#d4c7c9;font-size:12px;letter-spacing:2px}
+.screen{display:none}.screen.active{display:block}.hero{position:relative;overflow:hidden;border:1px solid #6d252e;border-radius:22px;background:linear-gradient(120deg,#220d13,#15131a 58%,#260d14);min-height:270px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 18px 55px #0008}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 48px,#ffffff08 49px 50px);pointer-events:none}
+.hero-copy{z-index:1;max-width:550px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,58px);line-height:1;margin:12px 0}.hero p{color:#d4cbd0;line-height:1.7;margin:0}.cinema{width:min(38%,330px);min-width:190px;aspect-ratio:1.25;position:relative;z-index:1;display:grid;place-items:center}
+.cinema-building{width:100%;height:74%;background:linear-gradient(145deg,#35313a,#111116);border:3px solid #7e303b;border-radius:12px 12px 5px 5px;position:relative;box-shadow:0 12px 30px #0009}
+.cinema-building:before{content:"";position:absolute;left:-8%;right:-8%;top:-22%;height:30%;background:repeating-linear-gradient(90deg,#a8172b 0 18px,#f04b5b 18px 36px);border:3px solid #5e1722;border-radius:12px 12px 2px 2px;transform:perspective(90px) rotateX(8deg)}
+.marquee{position:absolute;left:12%;right:12%;top:22%;height:38%;background:#260a10;border:3px solid #ef4252;display:grid;place-items:center;color:#ffe2a0;text-shadow:0 0 10px #ffb64a;font-weight:1000;letter-spacing:3px;font-size:clamp(12px,2vw,19px)}
+.doors{position:absolute;bottom:0;left:35%;width:30%;height:30%;background:linear-gradient(90deg,#46121b,#8b2532,#46121b);border:2px solid #a93a46;border-bottom:0;border-radius:35px 35px 0 0}
+.lights{position:absolute;bottom:4%;left:7%;right:7%;display:flex;justify-content:space-between}.lights i{width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 12px #ffd166}
+.panel{background:#11131a;border:1px solid #34313a;border-radius:18px;padding:22px;margin-top:18px}.panel h2{margin:0 0 8px;font-size:21px}.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.level{background:linear-gradient(160deg,#25232b,#13141a);color:white;border:1px solid #51404a;border-radius:14px;padding:16px 8px;min-height:105px;transition:.2s}.level:not(:disabled):hover{transform:translateY(-3px);border-color:var(--red2);box-shadow:0 8px 24px #e11d2e25}.level.selected{outline:2px solid var(--red2);background:#3a111a}.level .num{font-size:23px;font-weight:900;color:var(--gold)}.level small{display:block;color:#bbb;font-size:12px;margin-top:5px}.level.locked{filter:grayscale(1)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.primary,.secondary,.danger{padding:12px 20px;border-radius:10px;font-weight:800}.primary{background:linear-gradient(135deg,#ff4050,#b90f25);color:white;box-shadow:0 6px 18px #e11d2e35}.secondary{background:#292a33;color:white;border:1px solid #55515d}.danger{background:#44151d;color:#ffb8bf;border:1px solid #8d303b}
+.hint{color:#aaa;font-size:12px;margin-top:12px}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{background:#191a22;border:1px solid #38343d;padding:9px 13px;border-radius:10px;font-size:13px}.stat b{color:var(--gold);margin-left:5px}.hearts{color:#ff5362;letter-spacing:2px}
+.progress{height:8px;background:#292a32;border-radius:9px;overflow:hidden;margin:14px 0 18px}.progress div{height:100%;width:0;background:linear-gradient(90deg,#a70d24,#ff5362);transition:width .3s}
+.question-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1c1b24,#101117);border:1px solid #5a3038;border-radius:18px;padding:clamp(20px,4vw,32px);min-height:290px}
+.q-meta{color:#f08a94;font-size:12px;letter-spacing:2px;font-weight:800}.question-card h2{font-size:clamp(27px,5vw,42px);margin:14px 0 6px}.question-card .meaning{color:#aaa;font-size:14px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.option{background:#292a33;color:white;border:1px solid #514d58;border-radius:12px;padding:15px 10px;font-weight:750;min-height:62px;transition:.15s}.option:hover:not(:disabled){border-color:#ff6875;background:#3b2028}.option.correct{background:#153c2a;border-color:#42c985;color:#baf4d3}.option.wrong{background:#491720;border-color:#ff5968;color:#ffd1d5}
+.feedback{min-height:28px;margin-top:15px;font-weight:700;color:var(--gold)}.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.hazard{position:absolute;right:15px;top:12px;font-size:36px;animation:float 2s ease-in-out infinite;filter:drop-shadow(0 0 12px #ff394e)}.hazard-note{position:absolute;right:18px;top:57px;color:#ff9ba4;font-size:10px;letter-spacing:1px}
+@keyframes float{50%{transform:translateY(-9px) rotate(5deg)}}
+.overlay{position:fixed;inset:0;background:#050509d9;display:none;place-items:center;padding:18px;z-index:5}.overlay.show{display:grid}.modal{max-width:470px;width:100%;background:#171820;border:1px solid #8e303d;border-radius:18px;padding:26px;text-align:center;box-shadow:0 20px 70px #000}.modal h2{font-size:28px;margin:5px}.modal p{color:#c6c2ca;line-height:1.6}
+footer{text-align:center;color:#77717c;font-size:12px;margin-top:24px}
+@media(max-width:700px){.hero{padding:22px;min-height:230px}.cinema{min-width:130px}.levels{grid-template-columns:repeat(2,1fr)}.level:last-child{grid-column:auto}.options{grid-template-columns:1fr}.question-card{min-height:350px}.hazard{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand"><div class="logo">ENGLISH <span>LANDOM</span></div><div class="tag">MOVIE WORD QUEST • 2D PUZZLE</div></header>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="hero-copy"><div class="eyebrow">WELCOME TO THE MOVIE WORLD</div><h1>ENGLISH<br><span style="color:#ff4050">LANDOM</span></h1><p>ผจญภัยในโรงภาพยนตร์แห่งคำศัพท์! ไขปริศนาคำศัพท์ภาษาอังกฤษเกี่ยวกับภาพยนตร์ โรงละคร และการสร้างหนัง พร้อมหลบสิ่งก่อกวนจากเหล่ามอนสเตอร์</p></div>
+    <div class="cinema" aria-label="ภาพวาดโรงภาพยนตร์"><div class="cinema-building"><div class="marquee">NOW SHOWING</div><div class="doors"></div><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  </div>
+  <div class="panel"><h2>เลือกด่านที่ต้องการเล่น</h2><p class="sub">ผ่านด่านก่อนหน้าเพื่อปลดล็อกด่านถัดไป แต่ละด่านมี 5 คำถาม</p><div class="levels" id="levelGrid"></div>
+    <div class="actions"><button class="primary" id="startBtn" disabled>▶ เริ่มเกม</button><button class="secondary" id="resetBtn">รีเซ็ตความคืบหน้า</button></div>
+    <div class="hint">* ต้องเลือกด่านที่ปลดล็อกแล้วก่อนจึงจะเริ่มเกมได้ • ความคืบหน้าจะถูกบันทึกไว้ในเบราว์เซอร์เครื่องนี้</div>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="game-top"><button class="secondary" id="homeBtn">← กลับหน้าเลือกด่าน</button><div class="stats"><div class="stat">ด่าน <b id="stageStat">1</b>/5</div><div class="stat">คะแนน <b id="scoreStat">0</b></div><div class="stat">ชีวิต <b class="hearts" id="lifeStat">♥♥♥</b></div></div></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="question-card"><div class="hazard" id="hazard">👾</div><div class="hazard-note" id="hazardNote">MONSTER DISTRACTION</div><div class="q-meta" id="qMeta">QUESTION 1 / 5</div><h2 id="word">Director</h2><div class="meaning">คำศัพท์นี้มีความหมายตรงกับข้อใดในภาษาไทย?</div><div class="options" id="options"></div><div class="feedback" id="feedback" aria-live="polite"></div></div>
+  <div class="nav"><button class="secondary" id="prevBtn">← ย้อนกลับ</button><button class="primary" id="nextBtn">ข้อถัดไป →</button></div>
+  <div class="hint">ตอบถูก +10 คะแนน • ตอบผิดเสีย 1 ชีวิต • ใช้ปุ่มย้อนกลับเพื่อตรวจทานคำตอบได้</div>
+</section>
+<footer>ENGLISH LANDOM • Learn English through the magic of cinema</footer>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal"><div style="font-size:48px" id="modalIcon">🎬</div><h2 id="modalTitle">จบด่าน!</h2><p id="modalText"></p><div class="actions" style="justify-content:center"><button class="primary" id="modalPrimary">เล่นต่อ</button><button class="secondary" id="modalHome">หน้าแรก</button></div></div></div>
+<script>
+const stages = [
+[
+["Director","ผู้กำกับ","นักแสดง","ช่างแต่งหน้า"],
+["Actor","นักแสดง","ผู้กำกับ","ผู้ชม"],
+["Script","บทภาพยนตร์","ตั๋วหนัง","กล้องถ่ายรูป"],
+["Cinema","โรงภาพยนตร์","โรงละคร","ห้องตัดต่อ"],
+["Audience","ผู้ชม","ทีมงาน","ผู้กำกับภาพ"]
+],
+[
+["Screenplay","บทภาพยนตร์","ฉากถ่ายทำ","โปสเตอร์"],
+["Producer","ผู้อำนวยการสร้าง","ผู้กำกับ","นักวิจารณ์"],
+["Costume","เครื่องแต่งกาย","อุปกรณ์เสียง","แสงไฟ"],
+["Dialogue","บทสนทนา","คำบรรยาย","เพลงประกอบ"],
+["Theater","โรงละคร","โรงภาพยนตร์","ห้องแต่งตัว"]
+],
+[
+["Cinematography","การกำกับภาพ","การเขียนบท","การจัดจำหน่าย"],
+["Editing","การตัดต่อ","การคัดเลือกนักแสดง","การพากย์เสียง"],
+["Soundtrack","เพลงประกอบภาพยนตร์","บทพูด","เสียงปรบมือ"],
+["Storyboard","กระดานภาพลำดับฉาก","ตารางฉายหนัง","รายชื่อนักแสดง"],
+["Casting","การคัดเลือกนักแสดง","การแต่งหน้า","การจัดแสง"]
+],
+[
+["Close-up","ภาพระยะใกล้","ภาพมุมสูง","ภาพมุมกว้าง"],
+["Cinematographer","ผู้กำกับภาพ","ผู้เขียนบท","ผู้จัดการโรงหนัง"],
+["Montage","การตัดต่อภาพหลายช่วง","การถ่ายทำซ้ำ","การบันทึกเสียง"],
+["Props","อุปกรณ์ประกอบฉาก","เครื่องแต่งกาย","บทภาพยนตร์"],
+["Voice-over","เสียงบรรยายทับภาพ","เสียงจากผู้ชม","เสียงเอฟเฟกต์"]
+],
+[
+["Continuity","ความต่อเนื่องของภาพและเหตุการณ์","การประชาสัมพันธ์","การจัดจำหน่าย"],
+["Blocking","การกำหนดตำแหน่งและการเคลื่อนไหวของนักแสดง","การบันทึกเสียง","การปรับสีภาพ"],
+["Foley","การสร้างเสียงประกอบด้วยวัตถุ","การออกแบบโปสเตอร์","การเขียนบท"],
+["Diegetic sound","เสียงที่มีแหล่งกำเนิดอยู่ในโลกของเรื่อง","เสียงบรรยายจากภายนอกเรื่อง","เสียงรบกวนจากโรงหนัง"],
+["Color grading","การปรับแต่งสีของภาพยนตร์","การตัดต่อบทสนทนา","การเลือกสถานที่ถ่ายทำ"]
+]
+];
+const levelNames=["Movie Beginner","Film Explorer","Behind the Scenes","Cinematic Expert","Master Filmmaker"];
+let selected=0, stage=0, qIndex=0, score=0, lives=3, answers={}, order=[], finished=false;
+let unlocked=Number(localStorage.getItem("el_unlocked")||1);
+const $=id=>document.getElementById(id);
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
+function renderLevels(){
+ const grid=$("levelGrid");grid.innerHTML="";
+ for(let i=0;i<5;i++){const b=document.createElement("button");b.className="level"+(i+1>unlocked?" locked":"")+(selected===i?" selected":"");b.disabled=i+1>unlocked;b.innerHTML=`<div class="num">${i+1>unlocked?"🔒":"ด่าน "+(i+1)}</div><strong>${levelNames[i]}</strong><small>${i+1>unlocked?"ยังไม่ปลดล็อก":"5 คำถาม"}</small>`;b.onclick=()=>{selected=i;renderLevels();$("startBtn").disabled=false};grid.appendChild(b)}
+ $("startBtn").disabled=selected+1>unlocked;
+}
+function startStage(n){stage=n;qIndex=0;score=0;lives=3;answers={};finished=false;order=stages[stage].map((_,i)=>i);renderQuestion();showScreen("game");$("overlay").classList.remove("show")}
+function renderQuestion(){
+ const item=stages[stage][qIndex];$("stageStat").textContent=stage+1;$("scoreStat").textContent=score;$("lifeStat").textContent="♥".repeat(lives)+"♡".repeat(3-lives);$("qMeta").textContent=`QUESTION ${qIndex+1} / 5`;$("word").textContent=item[0];$("progressBar").style.width=((qIndex+1)/5*100)+"%";
+ const hazard=(stage+qIndex)%2===0?["👾","👹","🦇","👻","🕷️"][qIndex]:["🎭","🧟","👾","🦇","👹"][qIndex];$("hazard").textContent=hazard;$("hazardNote").textContent=["MONSTER DISTRACTION","SNEAKY CREATURE!","STAY FOCUSED!"][qIndex%3];
+ const opts=item.slice(1).map((v,i)=>({v,correct:i===0}));const shift=(stage+qIndex)%3;const rotated=opts.map((_,i)=>opts[(i+shift)%3]); // Shuffle choice order deterministically
+ const saved=answers[qIndex];const box=$("options");box.innerHTML="";
+ rotated.forEach(o=>{const b=document.createElement("button");b.className="option";b.textContent=o.v;if(saved){b.disabled=true;if(o.correct)b.classList.add("correct");else if(saved.choice===o.v&&!saved.correct)b.classList.add("wrong")}b.onclick=()=>choose(o,b);box.appendChild(b)});
+ $("feedback").textContent=saved?(saved.correct?"✓ ถูกต้อง! เก่งมาก":"✗ ยังไม่ถูก คำตอบที่ถูกคือ "+item[1]):"เลือกคำตอบที่ถูกต้อง 1 ข้อ";$("prevBtn").disabled=qIndex===0;$("nextBtn").textContent=qIndex===4?"สรุปผลด่าน":"ข้อถัดไป →";
+}
+function choose(option,button){if(answers[qIndex])return;let correct=option.correct;answers[qIndex]={choice:option.v,correct};if(correct){score+=10;$("feedback").textContent="✓ ถูกต้อง! +10 คะแนน";button.classList.add("correct")}else{lives--; $("feedback").textContent="✗ ยังไม่ถูก! คำตอบคือ "+stages[stage][qIndex][1];button.classList.add("wrong");$("options").querySelectorAll(".option").forEach(b=>{if(b.textContent===stages[stage][qIndex][1])b.classList.add("correct")})}
+ $("options").querySelectorAll("button").forEach(b=>b.disabled=true);$("scoreStat").textContent=score;$("lifeStat").textContent="♥".repeat(lives)+"♡".repeat(3-lives);
+ if(lives<=0){setTimeout(()=>endStage(false),650)}
+}
+function next(){if(!answers[qIndex]){$("feedback").textContent="กรุณาเลือกคำตอบก่อน";return}if(qIndex<4){qIndex++;renderQuestion()}else endStage(lives>0&&Object.values(answers).filter(a=>a.correct).length>=3)}
+function endStage(won){finished=true;const correct=Object.values(answers).filter(a=>a.correct).length; if(won){unlocked=Math.max(unlocked,Math.min(5,stage+2));localStorage.setItem("el_unlocked",unlocked)}
+ $("modalIcon").textContent=won?"🏆":"💥";$("modalTitle").textContent=won?"ผ่านด่านแล้ว!":"พยายามอีกครั้งนะ";$("modalText").textContent=`คุณตอบถูก ${correct}/5 ข้อ ได้ ${score} คะแนน ${won?(stage===4?"ยินดีด้วย! คุณเป็น Master Filmmaker แล้ว":"ปลดล็อกด่านถัดไปเรียบร้อย"):"ต้องตอบถูกอย่างน้อย 3 ข้อและเหลือพลังชีวิตอย่างน้อย 1 ดวงเพื่อผ่านด่าน"}`;$("modalPrimary").textContent=won?(stage===4?"เล่นอีกครั้ง":"ไปด่านถัดไป"):"ลองใหม่";$("overlay").classList.add("show")}
+$("startBtn").onclick=()=>startStage(selected);$("prevBtn").onclick=()=>{if(qIndex>0){qIndex--;renderQuestion()}};$("nextBtn").onclick=next;$("homeBtn").onclick=()=>{showScreen("home");renderLevels()};$("modalHome").onclick=()=>{$("overlay").classList.remove("show");showScreen("home");renderLevels()};
+$("modalPrimary").onclick=()=>{if(!finished)return;$("overlay").classList.remove("show");if(lives<=0||Object.values(answers).filter(a=>a.correct).length<3)startStage(stage);else if(stage<4)startStage(stage+1);else startStage(0)};
+$("resetBtn").onclick=()=>{if(confirm("ต้องการรีเซ็ตการปลดล็อกทุกด่านหรือไม่?")){unlocked=1;localStorage.setItem("el_unlocked","1");selected=0;renderLevels()}};
+renderLevels();
+</script>
+</body></html>
